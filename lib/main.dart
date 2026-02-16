@@ -29,7 +29,7 @@ class _WeatherScreenState extends State<WeatherScreen> {
   String city = "Delhi";
   String temperature = "";
   String description = "";
-  final String apiKey = "8b2ff84891d8a37ef6c63855cc76458b";
+  final String apiKey = String.fromEnvironment("API_KEY");
 
   Future<void> fetchWeather() async {
     final url =
@@ -60,16 +60,12 @@ class _WeatherScreenState extends State<WeatherScreen> {
 
   @override
   Widget build(BuildContext context) {
-    TextEditingController controller =
-    TextEditingController(text: city);
+    TextEditingController controller = TextEditingController(text: city);
 
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: const Text(
-          "Weather App",
-          style: TextStyle(color: Colors.white),
-        ),
+        title: const Text("Weather App", style: TextStyle(color: Colors.white)),
         centerTitle: true,
         backgroundColor: Colors.black,
         elevation: 0,
@@ -108,15 +104,17 @@ class _WeatherScreenState extends State<WeatherScreen> {
                 ),
                 child: const Text(
                   "Get Weather",
-                  style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black, fontSize: 18),
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black,
+                    fontSize: 18,
+                  ),
                 ),
               ),
             ),
             const SizedBox(height: 40),
             Text(
-              temperature.isEmpty
-                  ? "Loading..."
-                  : "$temperature °C",
+              temperature.isEmpty ? "Loading..." : "$temperature °C",
               style: const TextStyle(
                 fontSize: 40,
                 fontWeight: FontWeight.bold,
@@ -127,10 +125,7 @@ class _WeatherScreenState extends State<WeatherScreen> {
             Text(
               description,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 18,
-                color: Colors.grey[600],
-              ),
+              style: TextStyle(fontSize: 18, color: Colors.grey[600]),
             ),
           ],
         ),
